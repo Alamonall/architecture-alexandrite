@@ -1,0 +1,20 @@
+@startuml
+actor Operator
+participant "CRM" as UI
+participant "CRM API" as CA
+participant "Redis Cache" as Cache
+participant "Shop DB" as DB
+
+Operator -> UI : Запрос списка заказов
+UI -> CA : GET /orders
+CA -> Cache : get orders
+alt Cache hit
+    Cache --> CA : orders
+else Cache miss
+    CA -> DB : get orders
+    DB --> CA : orders
+    CA -> Cache : set orders
+end
+CA --> UI : orders
+UI --> Operator : Отображение данных
+@enduml
