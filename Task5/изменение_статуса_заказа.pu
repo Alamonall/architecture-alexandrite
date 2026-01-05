@@ -1,0 +1,15 @@
+@startuml
+actor User
+participant "MES UI" as UI
+participant "MES API" as SA
+participant "Redis Cache" as Cache
+participant "MES DB" as DB
+
+User -> UI : Изменить статус заказа
+UI -> SA : PATCH /orders/{id}/status
+SA -> DB : UPDATE order status
+DB --> SA : OK
+SA -> Cache : set order
+SA --> UI : OK
+UI --> User : Статус обновлён
+@enduml
